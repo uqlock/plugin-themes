@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "id": "com.uqlock.themes",
+  "name": "Theme Pack",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "Five themes, each with a light and a dark variant: Dune, Abyss, Plum, Graphite and Solstice. Themes only change how the browser draws itself; they run no code and read nothing.",
+  "publisher": { "name": "uqLock", "url": "https://github.com/uqlock" },
+  "homepage": "https://github.com/uqlock/plugin-themes",
+  "icon": "icon.png",
+  "contributes": {
+    "themes": [
+      { "id": "dune", "file": "themes/dune.json" },
+      { "id": "abyss", "file": "themes/abyss.json" },
+      { "id": "plum", "file": "themes/plum.json" },
+      { "id": "graphite", "file": "themes/graphite.json" },
+      { "id": "solstice", "file": "themes/solstice.json" }
+    ]
+  }
+}

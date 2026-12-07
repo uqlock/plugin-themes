@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # The devkit commit the package is checked with.
+  DEVKIT_REV: 4d94e08ebfd726cd0512bb4878ba3a55ff2d8238
+
+jobs:
+  check:
+    name: Themes and package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs the toolchain and components pinned in rust-toolchain.toml.
+      - run: rustup toolchain install
+      - name: Cache crates and devkit
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ~/.cargo/bin/devkit
+          key: cargo-${{ runner.os }}-${{ hashFiles('tools/check/Cargo.lock') }}-${{ env.DEVKIT_REV }}
+      - run: cargo fmt --manifest-path tools/check/Cargo.toml -- --check
+      - run: cargo clippy --locked --manifest-path tools/check/Cargo.toml -- -D warnings
+      - name: The browser's theme rules
+        run: cargo run --locked --manifest-path tools/check/Cargo.toml -- package
+      - name: The package's rules
+        run: |
+          command -v devkit || cargo install --locked --git https://github.com/uqlock/devkit --rev "$DEVKIT_REV" devkit
+          devkit check package
+          devkit pack package --out "$RUNNER_TEMP/themes.nlplugin"

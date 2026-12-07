@@ -1,0 +1,13 @@
+[package]
+name = "check-themes"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+# The browser's own theme rules (contrast, polarity, hues, the file format), from the
+# release of uqlock/commons the browser builds with.
+theme = { git = "https://github.com/uqlock/commons", tag = "v0.1.0" }
+# Reads plugin.json for its id and theme files; the same version as commons.
+serde_json = "=1.0.154"
