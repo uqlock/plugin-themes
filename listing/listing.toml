@@ -1,0 +1,27 @@
+# The cover and screenshots of com.uqlock.themes in the marketplace: crops of the browser's
+# own screen with the plugin at work (marketmaker media set, or add --media).
+cover = "cover.webp"
+
+[[screenshots]]
+file = "screenshots/1.webp"
+caption = "The five themes beside the built-in ones, in Settings, Appearance"
+
+[[screenshots]]
+file = "screenshots/2.webp"
+caption = "Dune, light"
+
+[[screenshots]]
+file = "screenshots/3.webp"
+caption = "Abyss, dark"
+
+[[screenshots]]
+file = "screenshots/4.webp"
+caption = "Plum, light"
+
+[[screenshots]]
+file = "screenshots/5.webp"
+caption = "Graphite, dark"
+
+[[screenshots]]
+file = "screenshots/6.webp"
+caption = "Solstice, light"
